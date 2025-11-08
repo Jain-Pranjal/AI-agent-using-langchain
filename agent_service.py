@@ -8,7 +8,7 @@ import os
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.memory import InMemoryStore # for persistent storage
 from models.schema import CommentsInput,CommentsOutput,QuotesInput,QuotesOutput
-
+from langchain.agents.middleware import PIIMiddleware
 
 load_dotenv()
 
@@ -86,6 +86,29 @@ agent = create_agent(
     # response_format=ResponseFormat,
     # checkpointer=checkpointer,
     # store=store  # Adding persistent store to the agent
+
+
+    middleware=[
+    # Redact emails in user input before sending to model
+    PIIMiddleware(
+        "email",
+        strategy="redact",
+        apply_to_input=True,
+    ),
+    # Mask credit cards in user input
+    PIIMiddleware(
+        "credit_card",
+        strategy="mask",
+        apply_to_input=True,
+    ),
+    # Block API keys - raise error if detected
+    PIIMiddleware(
+        "api_key",
+        detector=r"sk-[a-zA-Z0-9]{32}",
+        strategy="block",
+        apply_to_input=True,
+    ),
+],
 )
 
 # Run agent
