@@ -10,13 +10,14 @@ from pydantic import BaseModel
 import os
 import requests
 from dotenv import load_dotenv
-
+import logging
 
 
 
 
 # Load environment variables
 load_dotenv()
+logging.basicConfig(level=logging.INFO)
 
 # ---------------- MODELS ----------------
 class WeatherInput(BaseModel):
@@ -124,7 +125,11 @@ def multiply(a: int, b: int) -> int:
 
 
 if __name__ == "__main__":
-    print("🔥 MCP server running...")
+    logging.info("🔥 MCP server running...")
     mcp.run(transport="stdio")  # Using stdio transport for simplicity
 
 
+
+# to actually use themcp via t elangcajinw e wiul beusing htr elnagvchainmcp afdadpafet jone k aapek i ek abstractin ka  kaam karte hai ont he top of th enortmral sdk pof the mcpo ka 
+# we can hace the multipe mcp sdere nadn aapko usko kasie interhgrate karnahaiinsde theapplcaiton me it will depend on the trnasport method ke ap usko serer kon kasie access akr rhe hivai the stdio or via the http or sse
+# jo aaka transpoert mechanish ai vo asal me batatca hai ke apaka client how will it communicaet towards the mcp server to use their tools and all and it esentially is importtant to foind

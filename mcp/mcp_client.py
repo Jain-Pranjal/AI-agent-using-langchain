@@ -68,16 +68,21 @@ async def main():
         tools=tools
     )
 
-    math_response = await agent.ainvoke(
-        {"messages": [{"role": "user", "content": "what's (3 + 5) x 12?"}]}
-    )
-    weather_response = await agent.ainvoke(
-        {"messages": [{"role": "user", "content": "what is the weather in nyc?"}]}
+    # math_response = await agent.ainvoke(
+    #     {"messages": [{"role": "user", "content": "what's (3 + 5) x 12?"}]}
+    # )
+    # weather_response = await agent.ainvoke(
+    #     {"messages": [{"role": "user", "content": "what is the weather in nyc?"}]}
+    # )
+
+    google_query_response = await agent.ainvoke(
+        {"messages": [{"role": "user", "content": "can u give me the news about the ggsipu college fire that happend recently?"}]}
     )
 
     # print or handle responses
-    print("Math response:", math_response)
-    print("Weather response:", weather_response)
+    # print("Math response:", math_response)
+    # print("Weather response:", weather_response)
+    print("Google Query response:", google_query_response)
 
 
 
